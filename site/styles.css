@@ -1,6 +1,6 @@
-/* =========================
+/* ================================
    GENERAL
-========================= */
+================================ */
  
 * {
     box-sizing: border-box;
@@ -14,73 +14,69 @@ html {
 body {
     margin: 0;
     padding: 0;
- 
     min-height: 100vh;
  
-    background-color: #f1f2f0;
+    /* Light blue page background */
+    background-color: #eef4f8;
  
     color: #1c1c1c;
  
     font-family: Arial, Helvetica, sans-serif;
- 
     font-size: 14px;
 }
  
  
-/* =========================
+/* ================================
    MAIN PAGE
-========================= */
+================================ */
  
 .page {
     width: 92%;
     max-width: 1050px;
  
     margin: 30px auto 70px auto;
+ 
+    /* Keep light blue visible */
+    background-color: transparent;
 }
  
  
-/* =========================
+/* ================================
    HEADER
-========================= */
+================================ */
  
 .hero {
     width: 100%;
- 
     min-height: 145px;
  
     padding: 35px 22px;
  
-    background:
-        linear-gradient(
-            110deg,
-            #101a2e 0%,
-            #152543 55%,
-            #101a2e 100%
-        );
+    background: linear-gradient(
+        110deg,
+        #101a2e 0%,
+        #152543 55%,
+        #101a2e 100%
+    );
  
-    color: white;
+    color: #ffffff;
  
     border-radius: 6px;
  
     display: flex;
- 
     align-items: center;
- 
     justify-content: space-between;
  
-    box-shadow:
-        0 2px 6px rgba(0, 0, 0, 0.20);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.20);
 }
- 
  
 .hero h1 {
     margin: 0 0 18px 0;
  
-    font-size: 28px;
+    color: #ffffff;
  
+    font-size: 28px;
     font-weight: 700;
 }
- 
  
 .hero p {
     margin: 0;
@@ -91,68 +87,63 @@ body {
 }
  
  
+/* ================================
+   RELEASE LABEL
+================================ */
+ 
 .release {
     display: inline-block;
  
     padding: 9px 15px;
  
     background-color: #17477d;
- 
     color: #d8e8ff;
  
-    border-radius: 25px;
+    border-radius: 22px;
  
     font-size: 13px;
- 
     font-weight: bold;
  
     white-space: nowrap;
 }
  
  
-/* =========================
+/* ================================
    OVERALL STATUS
-========================= */
+================================ */
  
 .overall {
     margin-top: 21px;
 }
  
- 
 .overall h3 {
     margin: 0 0 18px 0;
  
     font-size: 17px;
- 
-    font-weight: bold;
+    font-weight: 700;
 }
  
  
-/* =========================
-   STATUS BOXES
-========================= */
+/* ================================
+   STATUS SUMMARY BOXES
+================================ */
  
 .summary {
     width: 100%;
  
     display: grid;
- 
-    grid-template-columns:
-        repeat(3, 1fr);
+    grid-template-columns: repeat(3, 1fr);
  
     gap: 16px;
 }
  
- 
 .summary-box {
     width: 100%;
- 
     min-height: 42px;
  
     padding: 12px 15px;
  
     display: flex;
- 
     align-items: center;
  
     border-radius: 3px;
@@ -160,37 +151,25 @@ body {
     font-size: 14px;
 }
  
- 
-/* Operational */
- 
 .operational {
-    background-color: #e1eee5;
- 
+    background-color: #dfeee5;
     color: #28603c;
 }
  
- 
-/* Degraded */
- 
 .degraded {
-    background-color: #f7edcd;
- 
+    background-color: #f6edcc;
     color: #88610d;
 }
  
- 
-/* Outage */
- 
 .outage {
     background-color: #f1dddd;
- 
     color: #93353b;
 }
  
  
-/* =========================
-   SERVICES
-========================= */
+/* ================================
+   SERVICES AREA
+================================ */
  
 .services {
     width: 100%;
@@ -199,18 +178,16 @@ body {
 }
  
  
-/* =========================
-   FILTER ROW
-========================= */
+/* ================================
+   SERVICE STATUS FILTER
+================================ */
  
 .filter-row {
     width: 100%;
  
     display: grid;
  
-    grid-template-columns:
-        120px
-        1fr;
+    grid-template-columns: 120px 1fr;
  
     gap: 15px;
  
@@ -219,52 +196,45 @@ body {
     margin-bottom: 24px;
 }
  
- 
 .filter-row h2 {
     margin: 0;
  
     font-size: 21px;
- 
     line-height: 0.95;
  
     font-weight: 700;
 }
  
- 
 #status-filter {
     width: 100%;
- 
     height: 38px;
  
     padding: 4px 12px;
  
     background-color: #ffffff;
- 
     color: #222222;
  
-    border: 1px solid #777777;
+    border: 1px solid #7f8c95;
  
-    font-family:
-        Arial,
-        Helvetica,
-        sans-serif;
- 
+    font-family: Arial, Helvetica, sans-serif;
     font-size: 13px;
 }
  
  
-/* =========================
+/* ================================
    TABLE CONTAINER
-========================= */
+================================ */
  
 .table-container {
     width: 100%;
+ 
+    overflow-x: auto;
 }
  
  
-/* =========================
+/* ================================
    SERVICE TABLE
-========================= */
+================================ */
  
 table {
     width: 100%;
@@ -273,54 +243,64 @@ table {
  
     table-layout: fixed;
  
+    /* Allow light blue background through */
     background-color: transparent;
  
-    border: 1px solid #b9bbb9;
+    border: 1px solid #b9c5ce;
 }
  
  
-/* =========================
+/* ================================
    TABLE HEADER
-========================= */
+================================ */
  
 thead {
-    background-color: #e7e9e7;
+    background-color: #e4edf3;
 }
- 
  
 th {
     padding: 10px 12px;
  
     text-align: center;
- 
     vertical-align: middle;
  
-    border: 1px solid #b9bbb9;
+    color: #20252a;
+ 
+    border: 1px solid #b9c5ce;
  
     font-size: 13px;
- 
     font-weight: 700;
 }
  
  
-/* =========================
-   TABLE BODY
-========================= */
+/* ================================
+   TABLE ROWS
+================================ */
+ 
+tbody tr {
+    background-color: rgba(255, 255, 255, 0.15);
+}
  
 td {
     padding: 9px 12px;
  
     text-align: left;
- 
     vertical-align: middle;
  
-    border: 1px solid #b9bbb9;
+    color: #242424;
+ 
+    /* These lines make the columns visible */
+    border: 1px solid #b9c5ce;
  
     font-size: 13px;
 }
  
  
-/* SERVICE COLUMN */
+/* ================================
+   TABLE COLUMN SIZES
+================================ */
+ 
+/* Service */
  
 th:nth-child(1),
 td:nth-child(1) {
@@ -328,7 +308,7 @@ td:nth-child(1) {
 }
  
  
-/* STATUS COLUMN */
+/* Status */
  
 th:nth-child(2),
 td:nth-child(2) {
@@ -336,7 +316,7 @@ td:nth-child(2) {
 }
  
  
-/* LATEST UPDATE COLUMN */
+/* Latest Update */
  
 th:nth-child(3),
 td:nth-child(3) {
@@ -344,34 +324,29 @@ td:nth-child(3) {
 }
  
  
-/* =========================
+/* ================================
    STATUS TEXT
-========================= */
+================================ */
  
 .status-operational {
     color: #28603c;
- 
     font-weight: 600;
 }
- 
  
 .status-degraded {
     color: #88610d;
- 
     font-weight: 600;
 }
- 
  
 .status-outage {
     color: #93353b;
- 
     font-weight: 600;
 }
  
  
-/* =========================
+/* ================================
    EMPTY FILTER RESULT
-========================= */
+================================ */
  
 .empty-state {
     width: 100%;
@@ -380,13 +355,11 @@ td:nth-child(3) {
  
     padding: 18px;
  
-    background-color: #e7e9e7;
+    background-color: #e4edf3;
  
     color: #555555;
  
-    border:
-        1px solid
-        #b9bbb9;
+    border: 1px solid #b9c5ce;
  
     text-align: center;
  
@@ -394,9 +367,9 @@ td:nth-child(3) {
 }
  
  
-/* =========================
-   INCIDENT SECTION
-========================= */
+/* ================================
+   REPORT AN INCIDENT
+================================ */
  
 .incident {
     width: 100%;
@@ -404,97 +377,79 @@ td:nth-child(3) {
     margin-top: 24px;
 }
  
- 
 .incident h2 {
     margin: 0 0 20px 0;
  
     font-size: 22px;
- 
     font-weight: 700;
 }
  
  
-/* =========================
+/* ================================
    FORM
-========================= */
+================================ */
  
 .form-group {
     width: 100%;
 }
- 
  
 label {
     display: block;
  
     margin-bottom: 4px;
  
-    font-size: 12px;
+    color: #222222;
  
+    font-size: 12px;
     font-weight: 600;
 }
  
  
-/* =========================
+/* ================================
    SERVICE SELECT
-========================= */
+================================ */
  
 #service-select {
     width: 100%;
- 
     height: 38px;
  
     padding: 4px 10px;
  
     background-color: #ffffff;
- 
     color: #222222;
  
-    border:
-        1px solid
-        #777777;
+    border: 1px solid #7f8c95;
  
-    font-family:
-        Arial,
-        Helvetica,
-        sans-serif;
- 
+    font-family: Arial, Helvetica, sans-serif;
     font-size: 13px;
 }
  
  
-/* =========================
-   TEXTAREA
-========================= */
+/* ================================
+   INCIDENT SUMMARY
+================================ */
  
 textarea {
     width: 100%;
- 
     min-height: 80px;
  
     padding: 9px;
  
     background-color: #ffffff;
- 
     color: #222222;
  
-    border:
-        1px solid
-        #777777;
+    border: 1px solid #7f8c95;
  
-    font-family:
-        Arial,
-        Helvetica,
-        sans-serif;
- 
+    font-family: Arial, Helvetica, sans-serif;
     font-size: 13px;
  
     resize: vertical;
 }
  
  
-/* =========================
+/* ================================
    SUBMIT BUTTON
-========================= */
+================================ */
  
 button {
     margin-top: 5px;
@@ -502,30 +457,24 @@ button {
     padding: 9px 15px;
  
     background-color: #0759b7;
- 
     color: #ffffff;
  
     border: none;
  
-    font-family:
-        Arial,
-        Helvetica,
-        sans-serif;
- 
+    font-family: Arial, Helvetica, sans-serif;
     font-size: 12px;
  
     cursor: pointer;
 }
- 
  
 button:hover {
     background-color: #064995;
 }
  
  
-/* =========================
-   VALIDATION ERROR
-========================= */
+/* ================================
+   VALIDATION ERRORS
+================================ */
  
 .error {
     min-height: 13px;
@@ -537,28 +486,23 @@ button:hover {
     font-size: 12px;
 }
  
- 
 .input-error {
-    border:
-        2px solid
-        #bd2026 !important;
+    border: 2px solid #bd2026 !important;
 }
  
  
-/* =========================
+/* ================================
    SUCCESS MESSAGE
-========================= */
+================================ */
  
 .form-message {
     margin-top: 12px;
 }
  
- 
 .success {
     padding: 10px;
  
     background-color: #dcecdf;
- 
     color: #17622f;
  
     border-radius: 3px;
@@ -567,24 +511,22 @@ button:hover {
 }
  
  
-/* =========================
+/* ================================
    KEYBOARD FOCUS
-========================= */
+================================ */
  
 select:focus,
 textarea:focus,
 button:focus {
-    outline:
-        3px solid
-        #4589df;
+    outline: 3px solid #4589df;
  
     outline-offset: 2px;
 }
  
  
-/* =========================
-   MOBILE
-========================= */
+/* ================================
+   MOBILE / SMALL SCREEN
+================================ */
  
 @media (max-width: 700px) {
  
