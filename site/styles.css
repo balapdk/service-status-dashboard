@@ -1,20 +1,41 @@
+/* =========================
+   GENERAL
+========================= */
+ 
 * {
     box-sizing: border-box;
 }
  
+html {
+    margin: 0;
+    padding: 0;
+}
+ 
 body {
     margin: 0;
-    background: #ffffff;
+    padding: 0;
+ 
+    min-height: 100vh;
+ 
+    background-color: #f1f2f0;
+ 
     color: #1c1c1c;
+ 
     font-family: Arial, Helvetica, sans-serif;
+ 
     font-size: 14px;
 }
  
-/* MAIN PAGE SIZE */
+ 
+/* =========================
+   MAIN PAGE
+========================= */
+ 
 .page {
     width: 92%;
     max-width: 1050px;
-    margin: 28px auto;
+ 
+    margin: 30px auto 70px auto;
 }
  
  
@@ -24,40 +45,68 @@ body {
  
 .hero {
     width: 100%;
+ 
     min-height: 145px;
  
     padding: 35px 22px;
  
-    background: #101d35;
+    background:
+        linear-gradient(
+            110deg,
+            #101a2e 0%,
+            #152543 55%,
+            #101a2e 100%
+        );
+ 
     color: white;
  
     border-radius: 6px;
  
     display: flex;
+ 
     align-items: center;
+ 
     justify-content: space-between;
+ 
+    box-shadow:
+        0 2px 6px rgba(0, 0, 0, 0.20);
 }
  
+ 
 .hero h1 {
-    margin: 0 0 18px;
+    margin: 0 0 18px 0;
+ 
     font-size: 28px;
+ 
+    font-weight: 700;
 }
+ 
  
 .hero p {
     margin: 0;
+ 
     color: #9eb1ce;
+ 
     font-size: 14px;
 }
  
+ 
 .release {
+    display: inline-block;
+ 
     padding: 9px 15px;
  
-    background: #16477e;
+    background-color: #17477d;
+ 
     color: #d8e8ff;
  
-    border-radius: 20px;
+    border-radius: 25px;
  
     font-size: 13px;
+ 
+    font-weight: bold;
+ 
+    white-space: nowrap;
 }
  
  
@@ -66,100 +115,155 @@ body {
 ========================= */
  
 .overall {
-    margin-top: 20px;
+    margin-top: 21px;
 }
+ 
  
 .overall h3 {
-    margin: 0 0 18px;
+    margin: 0 0 18px 0;
+ 
     font-size: 17px;
-}
  
- 
-/* THREE STATUS BOXES */
- 
-.summary {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
- 
-    gap: 16px;
- 
-    width: 100%;
-}
- 
-.summary-box {
-    height: 42px;
- 
-    padding: 12px 15px;
- 
-    border-radius: 3px;
- 
-    font-size: 14px;
- 
-    display: flex;
-    align-items: center;
-}
- 
-.operational {
-    background: #e4f4e8;
-    color: #23633a;
-}
- 
-.degraded {
-    background: #fff2ce;
-    color: #976400;
-}
- 
-.outage {
-    background: #f8dddd;
-    color: #9f3239;
+    font-weight: bold;
 }
  
  
 /* =========================
-   SERVICE FILTER
+   STATUS BOXES
+========================= */
+ 
+.summary {
+    width: 100%;
+ 
+    display: grid;
+ 
+    grid-template-columns:
+        repeat(3, 1fr);
+ 
+    gap: 16px;
+}
+ 
+ 
+.summary-box {
+    width: 100%;
+ 
+    min-height: 42px;
+ 
+    padding: 12px 15px;
+ 
+    display: flex;
+ 
+    align-items: center;
+ 
+    border-radius: 3px;
+ 
+    font-size: 14px;
+}
+ 
+ 
+/* Operational */
+ 
+.operational {
+    background-color: #e1eee5;
+ 
+    color: #28603c;
+}
+ 
+ 
+/* Degraded */
+ 
+.degraded {
+    background-color: #f7edcd;
+ 
+    color: #88610d;
+}
+ 
+ 
+/* Outage */
+ 
+.outage {
+    background-color: #f1dddd;
+ 
+    color: #93353b;
+}
+ 
+ 
+/* =========================
+   SERVICES
 ========================= */
  
 .services {
     width: 100%;
+ 
     margin-top: 30px;
 }
  
+ 
+/* =========================
+   FILTER ROW
+========================= */
+ 
 .filter-row {
+    width: 100%;
+ 
     display: grid;
  
-    grid-template-columns: 125px 1fr;
+    grid-template-columns:
+        120px
+        1fr;
  
     gap: 15px;
  
     align-items: center;
  
-    margin-bottom: 25px;
+    margin-bottom: 24px;
 }
+ 
  
 .filter-row h2 {
     margin: 0;
  
     font-size: 21px;
  
-    line-height: 1;
+    line-height: 0.95;
+ 
+    font-weight: 700;
 }
+ 
  
 #status-filter {
     width: 100%;
-    height: 37px;
  
-    padding: 5px 10px;
+    height: 38px;
  
-    background: white;
+    padding: 4px 12px;
  
-    border: 1px solid #777;
+    background-color: #ffffff;
+ 
+    color: #222222;
+ 
+    border: 1px solid #777777;
+ 
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
  
     font-size: 13px;
 }
  
  
 /* =========================
-   TABLE
+   TABLE CONTAINER
+========================= */
+ 
+.table-container {
+    width: 100%;
+}
+ 
+ 
+/* =========================
+   SERVICE TABLE
 ========================= */
  
 table {
@@ -169,47 +273,54 @@ table {
  
     table-layout: fixed;
  
-    border: 1px solid #c5c5c5;
+    background-color: transparent;
  
-    background: white;
+    border: 1px solid #b9bbb9;
 }
  
  
-/* TABLE HEADINGS */
+/* =========================
+   TABLE HEADER
+========================= */
  
 thead {
-    background: #f4f4f4;
+    background-color: #e7e9e7;
 }
  
+ 
 th {
-    padding: 11px 12px;
+    padding: 10px 12px;
  
     text-align: center;
  
-    font-size: 14px;
+    vertical-align: middle;
  
-    font-weight: bold;
+    border: 1px solid #b9bbb9;
  
-    border: 1px solid #c5c5c5;
+    font-size: 13px;
+ 
+    font-weight: 700;
 }
  
  
-/* TABLE DATA */
+/* =========================
+   TABLE BODY
+========================= */
  
 td {
-    padding: 10px 12px;
- 
-    font-size: 14px;
+    padding: 9px 12px;
  
     text-align: left;
  
     vertical-align: middle;
  
-    border: 1px solid #c5c5c5;
+    border: 1px solid #b9bbb9;
+ 
+    font-size: 13px;
 }
  
  
-/* COLUMN 1 */
+/* SERVICE COLUMN */
  
 th:nth-child(1),
 td:nth-child(1) {
@@ -217,7 +328,7 @@ td:nth-child(1) {
 }
  
  
-/* COLUMN 2 */
+/* STATUS COLUMN */
  
 th:nth-child(2),
 td:nth-child(2) {
@@ -225,7 +336,7 @@ td:nth-child(2) {
 }
  
  
-/* COLUMN 3 */
+/* LATEST UPDATE COLUMN */
  
 th:nth-child(3),
 td:nth-child(3) {
@@ -233,88 +344,147 @@ td:nth-child(3) {
 }
  
  
-/* STATUS COLOURS */
+/* =========================
+   STATUS TEXT
+========================= */
  
 .status-operational {
-    color: #25643a;
-    font-weight: bold;
+    color: #28603c;
+ 
+    font-weight: 600;
 }
+ 
  
 .status-degraded {
-    color: #996500;
-    font-weight: bold;
+    color: #88610d;
+ 
+    font-weight: 600;
 }
+ 
  
 .status-outage {
-    color: #a63038;
-    font-weight: bold;
-}
+    color: #93353b;
  
- 
-/* EMPTY STATE */
- 
-.empty-state {
-    margin: 0;
- 
-    padding: 18px;
- 
-    text-align: center;
- 
-    background: #f5f5f5;
- 
-    color: #555;
- 
-    border: 1px solid #c5c5c5;
+    font-weight: 600;
 }
  
  
 /* =========================
-   INCIDENT FORM
+   EMPTY FILTER RESULT
+========================= */
+ 
+.empty-state {
+    width: 100%;
+ 
+    margin: 0;
+ 
+    padding: 18px;
+ 
+    background-color: #e7e9e7;
+ 
+    color: #555555;
+ 
+    border:
+        1px solid
+        #b9bbb9;
+ 
+    text-align: center;
+ 
+    font-size: 13px;
+}
+ 
+ 
+/* =========================
+   INCIDENT SECTION
 ========================= */
  
 .incident {
-    margin-top: 25px;
+    width: 100%;
+ 
+    margin-top: 24px;
 }
+ 
  
 .incident h2 {
-    margin: 0 0 20px;
+    margin: 0 0 20px 0;
  
     font-size: 22px;
+ 
+    font-weight: 700;
 }
+ 
+ 
+/* =========================
+   FORM
+========================= */
+ 
+.form-group {
+    width: 100%;
+}
+ 
  
 label {
     display: block;
  
     margin-bottom: 4px;
  
-    font-size: 13px;
+    font-size: 12px;
  
-    font-weight: bold;
+    font-weight: 600;
 }
+ 
+ 
+/* =========================
+   SERVICE SELECT
+========================= */
  
 #service-select {
     width: 100%;
-    height: 37px;
  
-    padding: 5px 8px;
+    height: 38px;
  
-    border: 1px solid #777;
+    padding: 4px 10px;
  
-    background: white;
+    background-color: #ffffff;
+ 
+    color: #222222;
+ 
+    border:
+        1px solid
+        #777777;
+ 
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
  
     font-size: 13px;
 }
+ 
+ 
+/* =========================
+   TEXTAREA
+========================= */
  
 textarea {
     width: 100%;
  
-    height: 80px;
+    min-height: 80px;
  
-    padding: 8px;
+    padding: 9px;
  
-    border: 1px solid #777;
+    background-color: #ffffff;
  
-    font-family: Arial, Helvetica, sans-serif;
+    color: #222222;
+ 
+    border:
+        1px solid
+        #777777;
+ 
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
  
     font-size: 13px;
  
@@ -322,73 +492,92 @@ textarea {
 }
  
  
-/* BUTTON */
+/* =========================
+   SUBMIT BUTTON
+========================= */
  
 button {
     margin-top: 5px;
  
     padding: 9px 15px;
  
-    background: #0759b7;
+    background-color: #0759b7;
  
-    color: white;
+    color: #ffffff;
  
     border: none;
+ 
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
  
     font-size: 12px;
  
     cursor: pointer;
 }
  
+ 
 button:hover {
-    background: #064995;
+    background-color: #064995;
 }
  
  
 /* =========================
-   ERRORS
+   VALIDATION ERROR
 ========================= */
  
 .error {
     min-height: 13px;
  
-    margin: 3px 0 7px;
+    margin: 3px 0 7px 0;
  
-    color: #c62828;
+    color: #bd2026;
  
     font-size: 12px;
 }
  
+ 
 .input-error {
-    border: 2px solid #c62828 !important;
+    border:
+        2px solid
+        #bd2026 !important;
 }
  
  
-/* SUCCESS */
+/* =========================
+   SUCCESS MESSAGE
+========================= */
  
 .form-message {
     margin-top: 12px;
 }
  
+ 
 .success {
     padding: 10px;
  
-    background: #dff4e5;
+    background-color: #dcecdf;
  
     color: #17622f;
+ 
+    border-radius: 3px;
  
     font-weight: bold;
 }
  
  
 /* =========================
-   FOCUS
+   KEYBOARD FOCUS
 ========================= */
  
 select:focus,
 textarea:focus,
 button:focus {
-    outline: 2px solid #4589df;
+    outline:
+        3px solid
+        #4589df;
+ 
     outline-offset: 2px;
 }
  
@@ -400,32 +589,68 @@ button:focus {
 @media (max-width: 700px) {
  
     .page {
-        width: 95%;
-        margin: 15px auto;
+        width: 94%;
+ 
+        margin-top: 15px;
     }
  
+ 
     .hero {
+        min-height: auto;
+ 
+        padding: 28px 20px;
+ 
         flex-direction: column;
+ 
         align-items: flex-start;
-        gap: 18px;
+ 
+        gap: 20px;
     }
+ 
  
     .hero h1 {
         font-size: 24px;
     }
  
+ 
     .summary {
         grid-template-columns: 1fr;
     }
+ 
  
     .filter-row {
         grid-template-columns: 1fr;
     }
  
+ 
+    .filter-row h2 {
+        line-height: 1.2;
+    }
+ 
+ 
     th,
     td {
-        font-size: 11px;
         padding: 7px 5px;
+ 
+        font-size: 11px;
+    }
+ 
+ 
+    th:nth-child(1),
+    td:nth-child(1) {
+        width: 27%;
+    }
+ 
+ 
+    th:nth-child(2),
+    td:nth-child(2) {
+        width: 20%;
+    }
+ 
+ 
+    th:nth-child(3),
+    td:nth-child(3) {
+        width: 53%;
     }
 }
  
