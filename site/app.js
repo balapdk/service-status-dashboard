@@ -6,7 +6,7 @@ const services = [
     },
     {
         name: "Payments API",
-        status: "Degraded",
+        status: "Operational",
         update: "Payment confirmations may take longer than usual."
     },
     {
