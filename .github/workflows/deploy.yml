@@ -1,0 +1,87 @@
+name: Validate and Deploy Service Status Dashboard
+
+on:
+  push:
+    branches:
+      - main
+
+env:
+  SITE_DIR: site
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  validate-and-package:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate required files exist and are not empty
+        run: |
+          for file in index.html styles.css app.js
+          do
+            if [ ! -f "$SITE_DIR/$file" ]; then
+              echo "ERROR: Missing file: $SITE_DIR/$file"
+              exit 1
+            fi
+
+            if [ ! -s "$SITE_DIR/$file" ]; then
+              echo "ERROR: File is empty: $SITE_DIR/$file"
+              exit 1
+            fi
+          done
+
+          echo "Required files validation passed."
+
+      - name: Check dashboard heading
+        run: |
+          if ! grep -q "Service Status Dashboard" "$SITE_DIR/index.html"; then
+            echo "ERROR: Heading 'Service Status Dashboard' not found in index.html"
+            exit 1
+          fi
+
+          echo "Heading validation passed."
+
+      - name: Check incident form ID
+        run: |
+          if ! grep -q 'id="incident-form"' "$SITE_DIR/index.html"; then
+            echo "ERROR: Required form id='incident-form' not found."
+            exit 1
+          fi
+
+          echo "Form ID validation passed."
+
+      - name: Validate JavaScript syntax
+        run: |
+          node --check "$SITE_DIR/app.js"
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ env.SITE_DIR }}
+
+  deploy:
+    needs: validate-and-package
+
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    permissions:
+      pages: write
+      id-token: write
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Status Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="header">
+        <div>
+            <h1>Service Status Dashboard</h1>
+            <p>IT Operations · Demo Environment</p>
+        </div>
+        <div class="release-badge">Release v1</div>
+    </header>
+
+    <section class="overall-status">
+        <h2>Some services are affected</h2>
+
+        <div class="status-summary">
+            <div class="summary-card operational">
+                <span class="count">1</span>
+                <span>Operational</span>
+            </div>
+
+            <div class="summary-card degraded">
+                <span class="count">1</span>
+                <span>Degraded</span>
+            </div>
+
+            <div class="summary-card outage">
+                <span class="count">1</span>
+                <span>Outage</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="services-section">
+        <h2>Services</h2>
+
+        <div class="filter-area">
+            <label for="statusFilter">Filter by Status</label>
+            <select id="statusFilter">
+                <option value="All">All Services</option>
+                <option value="Operational">Operational</option>
+                <option value="Degraded">Degraded</option>
+                <option value="Outage">Outage</option>
+            </select>
+        </div>
+
+        <div id="serviceList" class="service-list"></div>
+    </section>
+
+    <section class="report-section">
+        <h2>Report an Incident</h2>
+
+        <form id="incidentForm">
+            <div class="form-group">
+                <label for="serviceSelect">Service</label>
+                <select id="serviceSelect">
+                    <option value="">Select a service</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="incidentSummary">Incident Summary</label>
+                <textarea
+                    id="incidentSummary"
+                    rows="5"
+                    placeholder="Describe the issue..."
+                ></textarea>
+            </div>
+
+            <button type="submit">Submit Demo Report</button>
+
+            <div id="messageBox" class="message-box"></div>
+        </form>
+    </section>
+
+    <script src="app.js"></script>
+</body>
+</html>
