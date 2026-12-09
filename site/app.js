@@ -1,28 +1,44 @@
 const services = [
+ 
     {
         name: "Employee Portal",
         status: "Operational",
         update: "Sign-in and navigation are working normally."
     },
+ 
     {
         name: "Payments API",
-        status: "Operational",
-        update: "Payment confirmations are back to normal."
+        status: "Degraded",
+        update: "Payment confirmations may take longer than usual."
     },
+ 
     {
         name: "Notification Service",
         status: "Outage",
         update: "Email notifications are temporarily unavailable."
     }
+ 
 ];
  
  
-const statusFilter = document.getElementById("status-filter");
-const serviceList = document.getElementById("service-list");
-const emptyState = document.getElementById("empty-state");
+// ================================
+// ELEMENTS
+// ================================
+ 
+const statusFilter =
+    document.getElementById("status-filter");
+ 
+const serviceList =
+    document.getElementById("service-list");
+ 
+const emptyState =
+    document.getElementById("empty-state");
  
  
-// Display services
+// ================================
+// DISPLAY SERVICES
+// ================================
+ 
 function displayServices(filter = "All") {
  
     serviceList.innerHTML = "";
@@ -30,57 +46,81 @@ function displayServices(filter = "All") {
     const filteredServices =
         filter === "All"
             ? services
-            : services.filter(service => service.status === filter);
+            : services.filter(
+                service => service.status === filter
+            );
  
  
+    // No services found
     if (filteredServices.length === 0) {
+ 
         emptyState.hidden = false;
+ 
         return;
     }
+ 
  
     emptyState.hidden = true;
  
  
     filteredServices.forEach(service => {
  
-        const row = document.createElement("tr");
+        const row =
+            document.createElement("tr");
  
-        const badgeClass =
+ 
+        const statusClass =
+            "status-" +
             service.status.toLowerCase();
  
  
         row.innerHTML = `
-            <td><strong>${service.name}</strong></td>
  
             <td>
-                <span class="badge badge-${badgeClass}">
-                    ${service.status}
-                </span>
+                ${service.name}
             </td>
  
-            <td>${service.update}</td>
+            <td class="${statusClass}">
+                ${service.status}
+            </td>
+ 
+            <td>
+                ${service.update}
+            </td>
+ 
         `;
  
+ 
         serviceList.appendChild(row);
+ 
     });
+ 
 }
  
  
-// Show all services initially
+// Initially display everything
 displayServices();
  
  
-// Filter services
-statusFilter.addEventListener("change", function () {
-    displayServices(this.value);
-});
+// ================================
+// FILTER
+// ================================
+ 
+statusFilter.addEventListener(
+    "change",
+    function () {
+ 
+        displayServices(this.value);
+ 
+    }
+);
  
  
-// ------------------------------
-// Incident Form Validation
-// ------------------------------
+// ================================
+// FORM
+// ================================
  
-const incidentForm =
+const form =
     document.getElementById("incident-form");
  
 const serviceSelect =
@@ -99,63 +139,107 @@ const formMessage =
     document.getElementById("form-message");
  
  
-incidentForm.addEventListener("submit", function (event) {
+// ================================
+// FORM SUBMIT
+// ================================
  
-    event.preventDefault();
+form.addEventListener(
+    "submit",
+    function (event) {
  
-    // Clear previous errors/messages
-    serviceError.textContent = "";
-    summaryError.textContent = "";
-    formMessage.textContent = "";
-    formMessage.className = "form-message";
- 
-    serviceSelect.classList.remove("input-error");
-    incidentSummary.classList.remove("input-error");
+        event.preventDefault();
  
  
-    const selectedService = serviceSelect.value;
+        // Remove previous messages
+        serviceError.textContent = "";
  
-    // Trim leading/trailing spaces
-    const summary = incidentSummary.value.trim();
+        summaryError.textContent = "";
  
-    let valid = true;
+        formMessage.textContent = "";
+ 
+        formMessage.className =
+            "form-message";
  
  
-    // Validate service
-    if (selectedService === "") {
+        serviceSelect.classList.remove(
+            "input-error"
+        );
  
-        serviceError.textContent =
-            "Please select a service.";
+        incidentSummary.classList.remove(
+            "input-error"
+        );
  
-        serviceSelect.classList.add("input-error");
  
-        valid = false;
+        const selectedService =
+            serviceSelect.value;
+ 
+ 
+        // IMPORTANT:
+        // remove beginning/end spaces
+        const summary =
+            incidentSummary.value.trim();
+ 
+ 
+        let valid = true;
+ 
+ 
+        // -------------------------
+        // SERVICE VALIDATION
+        // -------------------------
+ 
+        if (!selectedService) {
+ 
+            serviceError.textContent =
+                "Please select a service.";
+ 
+            serviceSelect.classList.add(
+                "input-error"
+            );
+ 
+            valid = false;
+ 
+        }
+ 
+ 
+        // -------------------------
+        // SUMMARY VALIDATION
+        // -------------------------
+ 
+        if (
+            summary.length < 10 ||
+            summary.length > 120
+        ) {
+ 
+            summaryError.textContent =
+                "Incident summary must be between 10 and 120 characters.";
+ 
+            incidentSummary.classList.add(
+                "input-error"
+            );
+ 
+            valid = false;
+ 
+        }
+ 
+ 
+        // Invalid form
+        if (!valid) {
+ 
+            return;
+ 
+        }
+ 
+ 
+        // -------------------------
+        // SUCCESS
+        // -------------------------
+ 
+        formMessage.textContent =
+            `Demo report accepted for ${selectedService}`;
+ 
+        formMessage.className =
+            "form-message success";
+ 
     }
- 
- 
-    // Validate summary
-    if (summary.length < 10 || summary.length > 120) {
- 
-        summaryError.textContent =
-            "Summary must be 10–120 characters.";
- 
-        incidentSummary.classList.add("input-error");
- 
-        valid = false;
-    }
- 
- 
-    // Stop if invalid
-    if (!valid) {
-        return;
-    }
- 
- 
-    // Success
-    formMessage.textContent =
-        `Demo report accepted for ${selectedService}`;
- 
-    formMessage.className =
-        "form-message success";
-});
+);
  
