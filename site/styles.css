@@ -4,16 +4,17 @@
  
 body {
     margin: 0;
-    padding: 34px 38px;
-    font-family: Arial, Helvetica, sans-serif;
     background: #ffffff;
-    color: #171717;
+    color: #1c1c1c;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
 }
  
+/* MAIN PAGE SIZE */
 .page {
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
+    width: 92%;
+    max-width: 1050px;
+    margin: 28px auto;
 }
  
  
@@ -23,49 +24,40 @@ body {
  
 .hero {
     width: 100%;
-    min-height: 180px;
+    min-height: 145px;
  
-    background: linear-gradient(
-        110deg,
-        #101b32 0%,
-        #142441 55%,
-        #101b32 100%
-    );
+    padding: 35px 22px;
  
+    background: #101d35;
     color: white;
-    border-radius: 7px;
  
-    padding: 42px 28px;
+    border-radius: 6px;
  
     display: flex;
     align-items: center;
     justify-content: space-between;
- 
-    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
 }
  
 .hero h1 {
-    margin: 0 0 20px;
-    font-size: 34px;
-    font-weight: 700;
+    margin: 0 0 18px;
+    font-size: 28px;
 }
  
 .hero p {
     margin: 0;
     color: #9eb1ce;
-    font-size: 16px;
+    font-size: 14px;
 }
  
 .release {
-    background: #184a85;
-    color: #d4e7ff;
+    padding: 9px 15px;
  
-    padding: 10px 18px;
-    border-radius: 25px;
+    background: #16477e;
+    color: #d8e8ff;
  
-    font-size: 14px;
-    font-weight: bold;
-    white-space: nowrap;
+    border-radius: 20px;
+ 
+    font-size: 13px;
 }
  
  
@@ -74,105 +66,100 @@ body {
 ========================= */
  
 .overall {
-    margin-top: 22px;
+    margin-top: 20px;
 }
  
 .overall h3 {
-    margin: 0 0 22px;
-    font-size: 20px;
+    margin: 0 0 18px;
+    font-size: 17px;
 }
  
  
-/* =========================
-   STATUS COUNTS
-========================= */
+/* THREE STATUS BOXES */
  
 .summary {
-    width: 100%;
- 
     display: grid;
     grid-template-columns: repeat(3, 1fr);
  
-    gap: 15px;
+    gap: 16px;
+ 
+    width: 100%;
 }
  
 .summary-box {
-    height: 48px;
+    height: 42px;
  
-    padding: 14px 18px;
- 
-    font-size: 16px;
+    padding: 12px 15px;
  
     border-radius: 3px;
+ 
+    font-size: 14px;
  
     display: flex;
     align-items: center;
 }
  
 .operational {
-    background: #e5f5e9;
-    color: #27663e;
+    background: #e4f4e8;
+    color: #23633a;
 }
  
 .degraded {
-    background: #fff5d6;
-    color: #996a09;
+    background: #fff2ce;
+    color: #976400;
 }
  
 .outage {
-    background: #fbe5e5;
-    color: #a3353b;
+    background: #f8dddd;
+    color: #9f3239;
 }
  
  
 /* =========================
-   SERVICE STATUS AREA
+   SERVICE FILTER
 ========================= */
  
 .services {
     width: 100%;
-    margin-top: 38px;
+    margin-top: 30px;
 }
  
 .filter-row {
-    width: 100%;
- 
     display: grid;
-    grid-template-columns: 140px 1fr;
  
-    gap: 14px;
+    grid-template-columns: 125px 1fr;
+ 
+    gap: 15px;
  
     align-items: center;
  
-    margin-bottom: 28px;
+    margin-bottom: 25px;
 }
  
 .filter-row h2 {
     margin: 0;
  
-    font-size: 23px;
-    line-height: 0.95;
+    font-size: 21px;
  
-    font-weight: 700;
+    line-height: 1;
 }
  
 #status-filter {
     width: 100%;
-    height: 42px;
+    height: 37px;
  
-    padding: 0 14px;
+    padding: 5px 10px;
  
     background: white;
  
-    border: 1px solid #808080;
+    border: 1px solid #777;
  
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 14px;
+    font-size: 13px;
 }
  
  
 /* =========================
-   SERVICE TABLE
+   TABLE
 ========================= */
  
 table {
@@ -182,199 +169,194 @@ table {
  
     table-layout: fixed;
  
-    margin-top: 5px;
+    border: 1px solid #c5c5c5;
+ 
+    background: white;
 }
  
  
-/* Header */
+/* TABLE HEADINGS */
  
-thead th {
-    padding: 8px 15px 12px 15px;
+thead {
+    background: #f4f4f4;
+}
+ 
+th {
+    padding: 11px 12px;
  
     text-align: center;
  
-    font-size: 15px;
-    font-weight: 700;
+    font-size: 14px;
  
-    border: none;
+    font-weight: bold;
  
-    background: transparent;
+    border: 1px solid #c5c5c5;
 }
  
  
-/* Table cells */
+/* TABLE DATA */
  
-tbody td {
-    padding: 10px 16px;
+td {
+    padding: 10px 12px;
+ 
+    font-size: 14px;
  
     text-align: left;
  
-    font-size: 15px;
- 
-    border: none;
- 
     vertical-align: middle;
+ 
+    border: 1px solid #c5c5c5;
 }
  
  
-/* First column - Service */
+/* COLUMN 1 */
  
 th:nth-child(1),
 td:nth-child(1) {
-    width: 24%;
+    width: 25%;
 }
  
  
-/* Second column - Status */
+/* COLUMN 2 */
  
 th:nth-child(2),
 td:nth-child(2) {
-    width: 18%;
+    width: 20%;
 }
  
  
-/* Third column - Latest Update */
+/* COLUMN 3 */
  
 th:nth-child(3),
 td:nth-child(3) {
-    width: 58%;
+    width: 55%;
 }
  
  
-/* Status text */
+/* STATUS COLOURS */
  
 .status-operational {
-    color: #27663e;
-    font-weight: 600;
+    color: #25643a;
+    font-weight: bold;
 }
  
 .status-degraded {
-    color: #996a09;
-    font-weight: 600;
+    color: #996500;
+    font-weight: bold;
 }
  
 .status-outage {
-    color: #a3353b;
-    font-weight: 600;
+    color: #a63038;
+    font-weight: bold;
 }
  
  
-/* Empty state for Release v2 */
+/* EMPTY STATE */
  
 .empty-state {
-    width: 100%;
+    margin: 0;
  
-    padding: 20px;
+    padding: 18px;
  
     text-align: center;
  
-    background: #f2f3f5;
+    background: #f5f5f5;
  
     color: #555;
  
-    border-radius: 4px;
- 
-    font-size: 14px;
+    border: 1px solid #c5c5c5;
 }
  
  
 /* =========================
-   INCIDENT REPORT
+   INCIDENT FORM
 ========================= */
  
 .incident {
-    width: 100%;
- 
     margin-top: 25px;
 }
  
 .incident h2 {
-    margin: 0 0 25px;
+    margin: 0 0 20px;
  
-    font-size: 25px;
-    font-weight: 700;
+    font-size: 22px;
 }
  
 label {
     display: block;
  
-    margin: 0 0 5px;
+    margin-bottom: 4px;
  
-    font-size: 14px;
-    font-weight: 600;
+    font-size: 13px;
+ 
+    font-weight: bold;
 }
- 
- 
-/* Service dropdown */
  
 #service-select {
     width: 100%;
-    height: 40px;
+    height: 37px;
  
-    padding: 0 10px;
- 
-    background: white;
+    padding: 5px 8px;
  
     border: 1px solid #777;
  
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 14px;
+    background: white;
+ 
+    font-size: 13px;
 }
- 
- 
-/* Summary textbox */
  
 textarea {
     width: 100%;
  
-    height: 95px;
+    height: 80px;
  
-    padding: 10px;
+    padding: 8px;
  
     border: 1px solid #777;
  
-    resize: vertical;
- 
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 14px;
+ 
+    font-size: 13px;
+ 
+    resize: vertical;
 }
  
  
-/* Button */
+/* BUTTON */
  
 button {
-    margin-top: 6px;
+    margin-top: 5px;
  
-    padding: 11px 18px;
+    padding: 9px 15px;
  
     background: #0759b7;
+ 
     color: white;
  
     border: none;
  
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 14px;
+    font-size: 12px;
  
     cursor: pointer;
 }
  
 button:hover {
-    background: #03458f;
+    background: #064995;
 }
  
  
 /* =========================
-   FORM ERRORS
+   ERRORS
 ========================= */
  
 .error {
-    min-height: 14px;
+    min-height: 13px;
  
-    margin: 3px 0 8px;
+    margin: 3px 0 7px;
  
     color: #c62828;
  
-    font-size: 13px;
+    font-size: 12px;
 }
  
 .input-error {
@@ -382,63 +364,54 @@ button:hover {
 }
  
  
-/* =========================
-   SUCCESS MESSAGE
-========================= */
+/* SUCCESS */
  
 .form-message {
-    margin-top: 14px;
+    margin-top: 12px;
 }
  
 .success {
-    padding: 12px;
+    padding: 10px;
  
     background: #dff4e5;
  
     color: #17622f;
- 
-    border-radius: 4px;
  
     font-weight: bold;
 }
  
  
 /* =========================
-   KEYBOARD ACCESSIBILITY
+   FOCUS
 ========================= */
  
 select:focus,
 textarea:focus,
 button:focus {
-    outline: 3px solid #4c9aff;
+    outline: 2px solid #4589df;
     outline-offset: 2px;
 }
  
  
 /* =========================
-   RESPONSIVE / MOBILE
+   MOBILE
 ========================= */
  
 @media (max-width: 700px) {
  
-    body {
-        padding: 15px;
+    .page {
+        width: 95%;
+        margin: 15px auto;
     }
  
     .hero {
-        min-height: auto;
- 
-        padding: 30px 20px;
- 
         flex-direction: column;
- 
         align-items: flex-start;
- 
-        gap: 25px;
+        gap: 18px;
     }
  
     .hero h1 {
-        font-size: 27px;
+        font-size: 24px;
     }
  
     .summary {
@@ -449,29 +422,10 @@ button:focus {
         grid-template-columns: 1fr;
     }
  
-    .filter-row h2 {
-        line-height: 1.2;
-    }
- 
-    th:nth-child(1),
-    td:nth-child(1) {
-        width: 28%;
-    }
- 
-    th:nth-child(2),
-    td:nth-child(2) {
-        width: 22%;
-    }
- 
-    th:nth-child(3),
-    td:nth-child(3) {
-        width: 50%;
-    }
- 
-    thead th,
-    tbody td {
-        padding: 8px 5px;
-        font-size: 12px;
+    th,
+    td {
+        font-size: 11px;
+        padding: 7px 5px;
     }
 }
  
